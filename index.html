@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Practice: Subject-Verb Agreement</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="app-container" class="min-h-screen flex items-center justify-center p-4">
+        <!-- Application content will be injected here by JavaScript -->
+    </div>
+
+    <script>
+        const quizQuestions = [
+            {
+                question: "The collection of rare coins _______ on display at the national museum.",
+                options: ["are", "is", "have", "being"],
+                correctAnswer: "is",
+                explanation: "The true subject is 'collection' (singular). The phrase 'of rare coins' is a prepositional phrase that separates the subject from the verb. Therefore, the singular verb 'is' is required."
+            },
+            {
+                question: "Half of the food in the refrigerators _______ spoiled due to the unexpected power outage.",
+                options: ["have", "has", "are", "were"],
+                correctAnswer: "has",
+                explanation: "With fractions or percentages (like 'Half of'), the verb agrees with the noun that follows the preposition 'of'. Since 'food' is an uncountable (singular) noun, the verb must be singular ('has')."
+            },
+            {
+                question: "The interviews by the famous radio broadcaster _______ broadcast live across the entire nation.",
+                options: ["was", "were", "is", "has been"],
+                correctAnswer: "were",
+                explanation: "The subject is 'interviews' (plural). 'by the famous radio broadcaster' is a prepositional phrase. Therefore, the plural verb 'were' is correct."
+            },
+            {
+                question: "Everybody in the crowded theater _______ panicked when the unexpected fire alarm rang.",
+                options: ["were", "have", "was", "are"],
+                correctAnswer: "was",
+                explanation: "Indefinite pronouns such as 'everybody', 'everyone', 'nobody', and 'anyone' always take singular verbs. Therefore, 'was' is the correct choice."
+            },
+            {
+                question: "Behind the old abandoned house _______ the two bicycles that belong to the neighborhood children.",
+                options: ["is", "are", "has", "was"],
+                correctAnswer: "are",
+                explanation: "This sentence features inverted word order due to the prepositional phrase of location ('Behind the old abandoned house'). The true subject comes after the verb: 'the two bicycles' (plural). Thus, the verb must be 'are'."
+            },
+            {
+                question: "The general manager, along with his three top assistants, _______ arriving at the conference later today.",
+                options: ["are", "were", "is", "have been"],
+                correctAnswer: "is",
+                explanation: "Intervening phrases like 'along with', 'together with', or 'as well as' do not change the number of the subject. The subject remains 'The general manager' (singular), so the verb is 'is'."
+            },
+            {
+                question: "The number of students registered for the advanced chemistry class _______ increasing every single semester.",
+                options: ["are", "is", "have", "were"],
+                correctAnswer: "is",
+                explanation: "The expression 'the number of' always takes a singular verb because it refers to the singular concept of the total count. (Note: 'A number of' takes a plural verb)."
+            },
+            {
+                question: "The distinguished director and the talented producer _______ currently discussing the budget for their new film.",
+                options: ["is", "are", "was", "has been"],
+                correctAnswer: "are",
+                explanation: "Two subjects connected by 'and' ('director and producer') form a plural compound subject and require a plural verb ('are')."
+            },
+            {
+                question: "Neither the experienced professor nor the graduate students _______ the answer to the complex equation.",
+                options: ["knows", "knowing", "know", "is known"],
+                correctAnswer: "know",
+                explanation: "With correlative conjunctions like 'Neither...nor' or 'Either...or', the verb must agree with the subject that is closest to it. Because 'students' (plural) is closest to the verb, the plural verb 'know' is used."
+            },
+            {
+                question: "Mr. Smith, the newly appointed president of the three affiliated companies, _______ scheduled to speak at noon.",
+                options: ["are", "is", "were", "have been"],
+                correctAnswer: "is",
+                explanation: "The subject is 'Mr. Smith' (singular). The phrase enclosed in commas is an appositive that just describes the subject. The verb must be singular ('is')."
+            }
+        ];
+
+        class SoundGenerator {
+            constructor() {
+                this.audioCtx = null;
+            }
+
+            init() {
+                if (!this.audioCtx) {
+                    this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            playCorrectSound() {
+                this.init();
+                if (this.audioCtx.state === 'suspended') {
+                    this.audioCtx.resume();
+                }
+
+                const osc = this.audioCtx.createOscillator();
+                const gainNode = this.audioCtx.createGain();
+
+                osc.type = 'sine';
+                
+                // Play a quick two-note chime (C5 then E5)
+                const now = this.audioCtx.currentTime;
+                
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+
+                gainNode.gain.setValueAtTime(0, now);
+                gainNode.gain.linearRampToValueAtTime(0.5, now + 0.05);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+
+                osc.connect(gainNode);
+                gainNode.connect(this.audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+
+            playIncorrectSound() {
+                this.init();
+                if (this.audioCtx.state === 'suspended') {
+                    this.audioCtx.resume();
+                }
+
+                const osc = this.audioCtx.createOscillator();
+                const gainNode = this.audioCtx.createGain();
+
+                osc.type = 'triangle';
+                
+                // Play a low, descending boop (C3 down to G2)
+                const now = this.audioCtx.currentTime;
+                
+                osc.frequency.setValueAtTime(130.81, now); // C3
+                osc.frequency.exponentialRampToValueAtTime(98.00, now + 0.2); // G2
+
+                gainNode.gain.setValueAtTime(0, now);
+                gainNode.gain.linearRampToValueAtTime(0.5, now + 0.05);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+
+                osc.connect(gainNode);
+                gainNode.connect(this.audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+        }
+
+        const app = {
+            state: {
+                hasStarted: false,
+                currentQuestionIndex: 0,
+                score: 0,
+                showScore: false,
+                selectedAnswer: null,
+                isAnswerCorrect: null,
+                showExplanation: false
+            },
+            soundGen: new SoundGenerator(),
+            container: document.getElementById('app-container'),
+
+            startQuiz: function() {
+                this.state.hasStarted = true;
+                // Initialize audio context on user interaction
+                this.soundGen.init();
+                this.render();
+            },
+
+            selectAnswer: function(optionIndex) {
+                // Prevent clicking if an answer has already been selected
+                if (this.state.selectedAnswer !== null) return;
+
+                const currentQ = quizQuestions[this.state.currentQuestionIndex];
+                const selectedOptionText = currentQ.options[optionIndex];
+                const correct = selectedOptionText === currentQ.correctAnswer;
+                
+                this.state.selectedAnswer = selectedOptionText;
+                this.state.isAnswerCorrect = correct;
+                this.state.showExplanation = true;
+
+                if (correct) {
+                    this.state.score += 1;
+                    this.soundGen.playCorrectSound();
+                } else {
+                    this.soundGen.playIncorrectSound();
+                }
+
+                this.render();
+            },
+
+            nextQuestion: function() {
+                const nextIdx = this.state.currentQuestionIndex + 1;
+                if (nextIdx < quizQuestions.length) {
+                    this.state.currentQuestionIndex = nextIdx;
+                    this.state.selectedAnswer = null;
+                    this.state.isAnswerCorrect = null;
+                    this.state.showExplanation = false;
+                } else {
+                    this.state.showScore = true;
+                }
+                this.render();
+            },
+
+            restartQuiz: function() {
+                this.state.hasStarted = false;
+                this.state.currentQuestionIndex = 0;
+                this.state.score = 0;
+                this.state.showScore = false;
+                this.state.selectedAnswer = null;
+                this.state.isAnswerCorrect = null;
+                this.state.showExplanation = false;
+                this.render();
+            },
+
+            renderStartScreen: function() {
+                return `
+                    <div class="max-w-2xl w-full bg-white rounded-2xl shadow-xl p-8 md:p-12 text-center border border-slate-100 animate-fade-in">
+                        <div class="w-20 h-20 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                        </div>
+                        <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">TOEFL Structure Practice</h1>
+                        <h2 class="text-xl md:text-2xl font-medium text-indigo-600 mb-6">Skill 1: Subject-Verb Agreement</h2>
+                        <p class="text-slate-600 mb-10 text-lg">
+                            Test makers often try to confuse you by separating the true subject from the verb with prepositional phrases, appositives, or inverted word order. This quiz contains 10 interactive questions to help you master this critical skill.
+                        </p>
+                        <button onclick="app.startQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-4 px-10 rounded-full text-lg transition-all transform hover:scale-105 shadow-md hover:shadow-lg w-full md:w-auto cursor-pointer">
+                            Start Practice Quiz
+                        </button>
+                    </div>
+                `;
+            },
+
+            renderScoreScreen: function() {
+                const total = quizQuestions.length;
+                const percentage = (this.state.score / total) * 100;
+                let feedbackMsg = "";
+                
+                if (percentage === 100) feedbackMsg = "Perfect score! You are a Subject-Verb Agreement master.";
+                else if (percentage >= 80) feedbackMsg = "Great job! You have a strong grasp of these rules.";
+                else if (percentage >= 60) feedbackMsg = "Good effort. Reviewing the rules a bit more will help you ace this.";
+                else feedbackMsg = "Keep practicing! Reviewing the explanations will help you improve.";
+
+                const strokeColor = percentage >= 70 ? 'text-green-500' : percentage >= 40 ? 'text-amber-500' : 'text-red-500';
+
+                return `
+                    <div class="max-w-xl w-full bg-white rounded-2xl shadow-xl p-8 md:p-12 text-center border border-slate-100 animate-fade-in">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-6">Practice Complete!</h2>
+                        
+                        <div class="relative w-40 h-40 mx-auto mb-8">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="currentColor" stroke-width="3" class="text-slate-200"></circle>
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="${percentage}, 100" stroke-linecap="round" class="${strokeColor} transition-all duration-1000 ease-out"></circle>
+                            </svg>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-4xl font-bold text-slate-800">
+                                ${this.state.score}/${total}
+                            </div>
+                        </div>
+
+                        <p class="text-xl font-medium text-slate-700 mb-8">${feedbackMsg}</p>
+                        
+                        <button onclick="app.restartQuiz()" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3 px-8 rounded-full transition-colors shadow-md w-full md:w-auto cursor-pointer">
+                            Try Again
+                        </button>
+                    </div>
+                `;
+            },
+
+            renderQuizScreen: function() {
+                const currentQ = quizQuestions[this.state.currentQuestionIndex];
+                const progressPercentage = (this.state.currentQuestionIndex / quizQuestions.length) * 100;
+                
+                // Build options HTML
+                let optionsHtml = '';
+                currentQ.options.forEach((option, index) => {
+                    let buttonStyle = "bg-white border-2 border-slate-200 text-slate-700 hover:border-indigo-400 hover:bg-indigo-50 cursor-pointer";
+                    let iconHtml = '';
+                    
+                    if (this.state.selectedAnswer !== null) {
+                        // Disable cursor if answered
+                        buttonStyle = buttonStyle.replace('cursor-pointer', 'cursor-default');
+                        buttonStyle = buttonStyle.replace('hover:border-indigo-400 hover:bg-indigo-50', '');
+
+                        if (option === currentQ.correctAnswer) {
+                            buttonStyle = "bg-green-50 border-2 border-green-500 text-green-800 shadow-sm";
+                            iconHtml = `<svg class="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>`;
+                        } else if (option === this.state.selectedAnswer) {
+                            buttonStyle = "bg-red-50 border-2 border-red-500 text-red-800 shadow-sm";
+                            iconHtml = `<svg class="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>`;
+                        } else {
+                            buttonStyle = "bg-slate-50 border-2 border-slate-200 text-slate-400 opacity-60";
+                        }
+                    }
+
+                    optionsHtml += `
+                        <button onclick="app.selectAnswer(${index})" class="text-lg font-medium py-4 px-6 rounded-xl transition-all duration-200 text-left flex items-center justify-between ${buttonStyle}">
+                            <span>${option}</span>
+                            ${iconHtml}
+                        </button>
+                    `;
+                });
+
+                let explanationHtml = '';
+                if (this.state.showExplanation) {
+                    const bgColor = this.state.isAnswerCorrect ? 'bg-green-50 border-green-200' : 'bg-amber-50 border-amber-200';
+                    const iconColor = this.state.isAnswerCorrect ? 'text-green-600' : 'text-amber-600';
+                    const titleColor = this.state.isAnswerCorrect ? 'text-green-800' : 'text-amber-800';
+                    const textColor = this.state.isAnswerCorrect ? 'text-green-700' : 'text-amber-700';
+                    const titleText = this.state.isAnswerCorrect ? 'Correct!' : 'Incorrect';
+                    
+                    const svgIcon = this.state.isAnswerCorrect 
+                        ? `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`
+                        : `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>`;
+
+                    explanationHtml = `
+                        <div class="mt-8 p-5 rounded-xl border ${bgColor} animate-fade-in">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 mt-0.5 ${iconColor}">
+                                    ${svgIcon}
+                                </div>
+                                <div class="ml-3">
+                                    <h4 class="text-lg font-semibold ${titleColor}">${titleText}</h4>
+                                    <p class="mt-1 text-md ${textColor}">${currentQ.explanation}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const isLastQuestion = this.state.currentQuestionIndex === quizQuestions.length - 1;
+                const nextBtnText = isLastQuestion ? 'Finish Quiz' : 'Next Question';
+                const nextBtnStyle = this.state.selectedAnswer !== null 
+                    ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transform hover:-translate-y-0.5 cursor-pointer' 
+                    : 'bg-slate-200 text-slate-400 cursor-not-allowed';
+
+                return `
+                    <div class="max-w-3xl w-full w-full animate-fade-in">
+                        <!-- Progress Header -->
+                        <div class="mb-6 flex items-center justify-between">
+                            <span class="text-sm font-semibold text-slate-500 uppercase tracking-wider">
+                                Question ${this.state.currentQuestionIndex + 1} of ${quizQuestions.length}
+                            </span>
+                            <span class="text-sm font-semibold text-indigo-600 bg-indigo-100 py-1 px-3 rounded-full">
+                                Score: ${this.state.score}
+                            </span>
+                        </div>
+                        
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-slate-200 rounded-full h-2.5 mb-8 overflow-hidden">
+                            <div class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300 ease-out" style="width: ${progressPercentage}%"></div>
+                        </div>
+
+                        <!-- Question Card -->
+                        <div class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
+                            <div class="p-6 md:p-10">
+                                <h3 class="text-xl md:text-2xl font-medium text-slate-900 leading-relaxed mb-8">
+                                    ${currentQ.question}
+                                </h3>
+
+                                <!-- Answer Options -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    ${optionsHtml}
+                                </div>
+
+                                <!-- Explanation Area -->
+                                ${explanationHtml}
+                            </div>
+
+                            <!-- Footer Action Area -->
+                            <div class="bg-slate-50 px-6 py-4 md:px-10 flex justify-end border-t border-slate-100">
+                                <button
+                                    onclick="if(app.state.selectedAnswer !== null) app.nextQuestion()"
+                                    class="py-3 px-8 rounded-full font-semibold text-lg transition-all ${nextBtnStyle}"
+                                >
+                                    ${nextBtnText}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            render: function() {
+                let content = '';
+                if (!this.state.hasStarted) {
+                    content = this.renderStartScreen();
+                } else if (this.state.showScore) {
+                    content = this.renderScoreScreen();
+                } else {
+                    content = this.renderQuizScreen();
+                }
+                this.container.innerHTML = content;
+            }
+        };
+
+        // Initialize the app when the script loads
+        app.render();
+
+    </script>
+</body>
+</html>
